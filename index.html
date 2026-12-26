@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#294B40">
+  <meta name="description" content="KALKORA - Smart Project Estimation Platform">
+  <title>KALKORA | Smart Project Estimation</title>
+  <link rel="icon" type="image/png" href="assets/kalkora-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand">
+      <img src="assets/kalkora-logo.png" alt="KALKORA - Smart Project Estimation">
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">PROJECT CONTROL CENTER</p>
+      <h1>Calculate Smarter.<br><span>Build Better.</span></h1>
+      <p class="hero-desc">
+        Platform cerdas untuk menghitung, merencanakan,
+        dan mengelola estimasi biaya proyek.
+      </p>
+      <a href="#calculators" class="primary-btn">Mulai Menghitung →</a>
+    </section>
+
+    <section class="overview">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2>Project Overview</h2>
+        </div>
+        <span class="live-label">● READY</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>Total Proyek</span>
+          <strong id="totalProjects">0</strong>
+          <small>Proyek tersimpan</small>
+        </article>
+        <article class="stat-card">
+          <span>Estimasi Anggaran</span>
+          <strong id="totalBudget">Rp 0</strong>
+          <small>Total anggaran proyek</small>
+        </article>
+        <article class="stat-card">
+          <span>Potensi Keuntungan</span>
+          <strong id="totalProfit">Rp 0</strong>
+          <small>Total keuntungan tersimpan</small>
+        </article>
+        <article class="stat-card">
+          <span>Nilai Penawaran</span>
+          <strong id="totalSelling">Rp 0</strong>
+          <small>Total harga penawaran tersimpan</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="tools-section" id="calculators">
+      <p class="eyebrow">POWERFUL TOOLS</p>
+      <h2>Explore Calculators</h2>
+      <p class="section-desc">Semua kebutuhan estimasi dalam satu platform.</p>
+
+      <div class="tools-grid">
+        <a href="#project-calculator" class="tool-card">
+          <span class="tool-icon">▦</span>
+          <h3>Project Calculator</h3>
+          <p>Hitung biaya pekerjaan proyek.</p>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="#material-calculator" class="tool-card">
+          <span class="tool-icon">▤</span>
+          <h3>Material Calculator</h3>
+          <p>Hitung kebutuhan material.</p>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="#labor-calculator" class="tool-card">
+          <span class="tool-icon">♙</span>
+          <h3>Labor Calculator</h3>
+          <p>Hitung upah dan tenaga kerja.</p>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="#profit-calculator" class="tool-card">
+          <span class="tool-icon">↗</span>
+          <h3>Profit Calculator</h3>
+          <p>Analisis biaya dan keuntungan.</p>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="#rab-generator" class="tool-card">
+          <span class="tool-icon">▧</span>
+          <h3>RAB Generator</h3>
+          <p>Buat rencana anggaran biaya.</p>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="#my-projects" class="tool-card">
+          <span class="tool-icon">▣</span>
+          <h3>My Projects</h3>
+          <p>Kelola proyek tersimpan.</p>
+          <span class="tool-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="support-section">
+      <div>
+        <p class="eyebrow">WE ARE LISTENING</p>
+        <h2>Need Help?</h2>
+        <p>Punya kendala, kritik, atau ide fitur baru? Kami ingin mendengarnya.</p>
+        <a href="mailto:" class="support-btn">Pusat Bantuan & Pengaduan →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>KALKORA</strong>
+    <p>Calculate Smarter. Build Better.</p>
+    <small>© 2026 KALKORA. All Rights Reserved.</small>
+    <p class="powered-by">Powered by VELQOR</p>
+  </footer>
+
+  
+
+
+
+<section class="calculator-section" id="project-calculator">
+  <p class="eyebrow">SMART ESTIMATION ENGINE</p>
+  <h2>Project Calculator</h2>
+  <p class="section-desc">Hitung estimasi biaya pekerjaan dengan mudah.</p>
+
+  <div class="calculator-box">
+    <label for="projectName">Nama Proyek</label>
+    <input id="projectName" type="text" placeholder="Contoh: Renovasi Villa">
+
+    <div class="calc-heading">
+      <h3>Daftar Pekerjaan</h3>
+      <button type="button" id="addItemBtn">+ Tambah Item</button>
+      <button type="button" id="newProjectBtn" class="add-btn">+ Proyek Baru</button>
+    </div>
+
+    <div id="itemsContainer"></div>
+
+    <div class="total-box">
+      <span>Total Estimasi Biaya</span>
+      <strong id="grandTotal">Rp 0</strong>
+    </div>
+
+    <button type="button" id="saveProjectBtn" class="save-btn">
+      Simpan Proyek
+    </button>
+
+    <p id="saveMessage" class="save-message" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="projects-section" id="my-projects">
+  <p class="eyebrow">YOUR WORKSPACE</p>
+  <h2>My Projects</h2>
+  <p class="section-desc">Daftar proyek yang tersimpan di perangkat ini.</p>
+  <div class="backup-tools">
+    <button type="button" id="backupDataBtn" class="primary-btn">
+      ↓ Backup Data
+    </button>
+
+    <button type="button" id="restoreDataBtn" class="add-btn">
+      ↑ Restore Data
+    </button>
+
+    <input type="file" id="restoreFileInput" accept=".json,application/json" hidden>
+    <p id="backupMessage" role="status"></p>
+  </div>
+
+  <div id="projectList"></div>
+</section>
+
+
+<section class="calculator-section" id="material-calculator">
+  <div class="section-heading">
+    <span class="eyebrow">SMART ESTIMATION TOOLS</span>
+    <h2>Material Calculator</h2>
+    <p>Calculate your project material requirements.</p>
+  </div>
+
+  <div class="calculator-box">
+    <div id="materialContainer"></div>
+
+    <button type="button" id="addMaterialBtn" class="add-btn">
+      + Tambah Material
+    </button>
+
+    <div class="total-box">
+      <span>Total Biaya Material</span>
+      <strong id="materialGrandTotal">Rp0</strong>
+    </div>
+  </div>
+</section>
+
+
+<section class="calculator-section" id="labor-calculator">
+  <div class="section-heading">
+    <span class="eyebrow">SMART ESTIMATION TOOLS</span>
+    <h2>Labor Calculator</h2>
+    <p>Calculate workforce and labor costs.</p>
+  </div>
+
+  <div class="calculator-box">
+    <div id="laborContainer"></div>
+
+    <button type="button" id="addLaborBtn" class="add-btn">
+      + Tambah Tenaga Kerja
+    </button>
+
+    <div class="total-box">
+      <span>Total Biaya Tenaga Kerja</span>
+      <strong id="laborGrandTotal">Rp0</strong>
+    </div>
+  </div>
+</section>
+
+<section class="calculator-section" id="profit-analysis">
+  <div class="section-heading">
+    <span class="eyebrow">SMART FINANCIAL TOOLS</span>
+    <h2>Profit & Cost Analysis</h2>
+    <p>Analyze project costs, profit and selling price.</p>
+  </div>
+
+  <div class="calculator-box">
+    <h3>Project Cost Summary</h3>
+
+    <label for="analysisProjectSelect">Pilih Proyek Tersimpan</label>
+    <select id="analysisProjectSelect">
+      <option value="active">Project Calculator Aktif</option>
+    </select>
+
+    <div class="item-subtotal">
+      Project Cost:
+      <strong id="analysisProjectCost">Rp0</strong>
+    </div>
+
+    <div class="item-subtotal">
+      Material Cost:
+      <strong id="analysisMaterialCost">Rp0</strong>
+    </div>
+
+    <div class="item-subtotal">
+      Labor Cost:
+      <strong id="analysisLaborCost">Rp0</strong>
+    </div>
+
+    <div class="item-subtotal">
+      Total Direct Cost:
+      <strong id="analysisDirectCost">Rp0</strong>
+    </div>
+
+    <hr>
+
+    <label for="analysisOverhead">Biaya Operasional (%)</label>
+    <input type="number" id="analysisOverhead" value="0" min="0" max="100" step="any">
+
+    <label for="analysisMethod">Metode Keuntungan</label>
+    <select id="analysisMethod">
+      <option value="markup">Markup dari Modal</option>
+      <option value="margin">Profit Margin dari Harga Jual</option>
+    </select>
+
+    <label for="analysisProfit">Target Keuntungan (%)</label>
+    <input type="number" id="analysisProfit" value="30" min="0" max="99.99" step="any">
+
+    <div class="total-box">
+      <div class="item-subtotal">
+        Total Biaya + Operasional
+        <strong id="analysisBaseCost">Rp0</strong>
+      </div>
+
+      <div class="item-subtotal">
+        Nilai Keuntungan
+        <strong id="analysisProfitValue">Rp0</strong>
+      </div>
+
+      <span>HARGA PENAWARAN KEPADA KLIEN</span>
+      <strong id="analysisSellingPrice">Rp0</strong>
+    </div>
+
+    <button type="button" id="saveAnalysisBtn" class="primary-btn">
+      Simpan Analisis ke Proyek
+    </button>
+    <p id="analysisSaveMessage" role="status"></p>
+  </div>
+</section>
+
+<section class="calculator-section" id="rab-generator">
+  <div class="section-heading">
+    <p class="eyebrow">PROFESSIONAL DOCUMENT</p>
+    <h2>RAB Generator</h2>
+    <p class="section-desc">
+      Buat dokumen penawaran proyek secara profesional.
+    </p>
+  </div>
+
+  <div class="rab-brand">
+    <img src="assets/kalkora-logo.png"
+         alt="KALKORA - Smart Project Estimation">
+    <p>SMART PROJECT ESTIMATION</p>
+  </div>
+
+  <div class="rab-card">
+    <h3>Informasi Penawaran</h3>
+
+    <label>Nomor Penawaran</label>
+    <input type="text" id="rabNumber" placeholder="Contoh: KKR-001/2026">
+
+    <label>Tanggal Penawaran</label>
+    <input type="date" id="rabDate">
+
+    <label>Nama Proyek</label>
+    <input type="text" id="rabProjectName" placeholder="Nama proyek">
+
+    <label>Lokasi Proyek</label>
+    <input type="text" id="rabLocation" placeholder="Lokasi proyek">
+  </div>
+
+  <div class="rab-card">
+    <h3>Informasi Penyedia Jasa</h3>
+    <label>Nama Perusahaan / Penyedia Jasa</label>
+    <input type="text" id="rabProvider" placeholder="Nama perusahaan atau penyedia jasa">
+  </div>
+
+  <div class="rab-card">
+    <h3>Informasi Klien</h3>
+
+    <label>Nama Klien</label>
+    <input type="text" id="rabClient" placeholder="Nama klien">
+
+    <label>Perusahaan / Instansi</label>
+    <input type="text" id="rabCompany" placeholder="Nama perusahaan">
+
+    <label>Kontak Klien</label>
+    <input type="text" id="rabContact" placeholder="Nomor telepon atau email">
+  </div>
+
+  <div class="rab-card">
+    <h3>Rincian Pekerjaan</h3>
+
+    <label>Ambil Data Proyek</label>
+    <select id="rabProjectSelect">
+      <option value="">Pilih proyek tersimpan</option>
+    </select>
+
+    <div id="rabItemsContainer"></div>
+
+    <button type="button" id="rabAddItemBtn" class="add-btn">
+      + Tambah Pekerjaan
+    </button>
+  </div>
+
+  <div class="rab-card">
+    <h3>Rincian Material</h3>
+    <div id="rabMaterialDetails"></div>
+    <strong id="rabMaterialTotal">Rp 0</strong>
+  </div>
+
+  <div class="rab-card">
+    <h3>Rincian Tenaga Kerja</h3>
+    <div id="rabLaborDetails"></div>
+    <strong id="rabLaborTotal">Rp 0</strong>
+  </div>
+
+  <div class="rab-card">
+      + Tambah Pekerjaan
+    </button>
+  </div>
+
+  <div class="rab-card">
+    <h3>Rekapitulasi Penawaran</h3>
+
+    <p>Total Pekerjaan</p>
+    <strong id="rabSubtotal">Rp 0</strong>
+
+    <p>Overhead</p>
+    <strong id="rabOverhead">Rp 0</strong>
+
+    <p>Keuntungan</p>
+    <strong id="rabProfit">Rp 0</strong>
+
+    <p>Harga Penawaran</p>
+    <strong id="rabGrandTotal">Rp 0</strong>
+  </div>
+
+  <button type="button" id="rabGenerateBtn" class="primary-btn">
+    Generate PDF
+  </button>
+
+  <p id="rabMessage" role="status"></p>
+</section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

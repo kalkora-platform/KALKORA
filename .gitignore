@@ -1,0 +1,5 @@
+*.backup*
+*.bak
+*.tar.gz
+test-*.html
+debug-*.html
